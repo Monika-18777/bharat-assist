@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>AI Chatbot – Bharat Assist</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/script.js" defer></script>
+
+    <style>
+        .chat-container {
+            max-width: 900px;
+            margin: 80px auto 40px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 16px;
+            padding: 25px 25px 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        .chat-box {
+            max-height: 350px;
+            overflow-y: auto;
+            padding-right: 5px;
+            margin-bottom: 20px;
+        }
+        .chat-msg {
+            margin: 8px 0;
+            display: flex;
+        }
+        .chat-msg.user {
+            justify-content: flex-end;
+        }
+        .chat-msg.user p {
+            background: #005eff;
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 16px 16px 4px 16px;
+            max-width: 70%;
+            font-size: 14px;
+        }
+        .chat-msg.bot {
+            justify-content: flex-start;
+        }
+        .chat-msg.bot p {
+            background: #4861eb;
+            padding: 10px 14px;
+            border-radius: 16px 16px 16px 4px;
+            max-width: 75%;
+            font-size: 14px;
+        }
+        .chat-input-box {
+            display: flex;
+            gap: 10px;
+        }
+        .chat-input {
+            flex: 1;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid #e43939;
+            font-size: 14px;
+        }
+        .chat-send-btn {
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: none;
+            background: #ff9800;
+            color: #e51818;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .quick-suggestions {
+            margin-top: 15px;
+        }
+        .quick-suggestions button {
+            margin: 5px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid #ddd;
+            background: #fff;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .mini-card {
+            border-radius: 12px;
+            border: 1px solid #e0e0e0;
+            padding: 10px 12px;
+            margin-top: 10px;
+            background: #fafafa;
+        }
+        .mini-card h4 {
+            margin: 0 0 5px 0;
+        }
+        .mini-card .btn-mini {
+            margin-top: 8px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: none;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .btn-mini-primary {
+            background: #005eff;
+            color: white;
+        }
+        .btn-mini-link {
+            background: #ffffff;
+            color: #005eff;
+            border: 1px solid #005eff;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="bg-overlay"></div>
+
+<nav class="navbar">
+    <div class="nav-left">
+        <img src="/static/logo.png" class="nav-logo">
+        <span class="nav-title">Bharat Assist</span>
+    </div>
+    <div class="nav-right">
+        <select id="languageSwitcher" onchange="switchLanguage()">
+            <option value="en">EN</option>
+            <option value="ta">தமிழ்</option>
+            <option value="hi">हिन्दी</option>
+        </select>
+        <label class="switch">
+            <input type="checkbox" id="darkModeToggle" onclick="toggleDarkMode()">
+            <span class="slider"></span>
+        </label>
+    </div>
+</nav>
+
+<div class="chat-container">
+    <h2 class="page-title" data-key="chat_title">AI Chatbot Assistant 🤖</h2>
+    <p class="page-sub">
+        Ask me about schemes, required documents, skill programs, loans, scholarships, etc.
+    </p>
+
+    <div class="chat-box">
+        {% if history %}
+            {% for msg in history %}
+                <div class="chat-msg user">
+                    <p>{{ msg.user }}</p>
+                </div>
+                <div class="chat-msg bot">
+                    <p>{{ msg.bot }}</p>
+
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="chat-msg bot">
+                <p>Hi! You can ask me things like:<br>
+                • student scholarship schemes<br>
+                • farmer schemes in Tamil Nadu<br>
+                • health insurance scheme<br>
+                • skill training for coding / driving</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <form method="POST" class="chat-input-box">
+        <input 
+            type="text"
+            name="query"
+            class="chat-input"
+            placeholder="Type your question here…"
+            required>
+        <button type="submit" class="chat-send-btn">Send</button>
+    </form>
+
+    {% if suggestions %}
+    <div class="quick-suggestions">
+        <span style="font-size:13px;color:#666;">Try asking:</span><br>
+        {% for s in suggestions %}
+            <button type="button" onclick="askQuick('{{ s }}')">{{ s }}</button>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if schemes %}
+        <h3 style="margin-top:20px;">Recommended Schemes</h3>
+        {% for s in schemes %}
+        <div class="mini-card">
+            <h4>{{ s.name }}</h4>
+            <p><b>Eligibility:</b> {{ s.criteria }}</p>
+            <p><b>Documents:</b> {{ s.documents | join(", ") }}</p>
+            <div>
+                {% if s.website %}
+                <a href="{{ s.website }}" target="_blank">
+                    <button type="button" class="btn-mini btn-mini-link">Official Site</button>
+                </a>
+                {% endif %}
+                {% if s.apply %}
+                <a href="{{ s.apply }}" target="_blank">
+                    <button type="button" class="btn-mini btn-mini-primary">Apply</button>
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    {% endif %}
+
+    {% if skills %}
+        <h3 style="margin-top:20px;">Recommended Skill / Training Programs</h3>
+        {% for p in skills %}
+        <div class="mini-card">
+            <h4>{{ p.name }}</h4>
+            <p><b>Skills:</b> {{ p.skills | join(", ") }}</p>
+            <p><b>Education:</b> {{ p.education | join(", ") }}</p>
+            {% if p.apply %}
+            <a href="{{ p.apply }}" target="_blank">
+                <button type="button" class="btn-mini btn-mini-primary">View Program</button>
+            </a>
+            {% endif %}
+        </div>
+        {% endfor %}
+    {% endif %}
+
+</div>
+
+</body>
+</html>

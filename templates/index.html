@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>WELCOME  – BHARAT ASSIST</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background: #85d2ea;
+        }
+
+        /* Center page */
+        .center-box {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Logo */
+        .logo {
+            width: 300px;
+            height: 300px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        /* Title */
+        .title {
+            font-size: 40px;
+            font-weight: 800;
+            color: #003366;
+            margin-bottom: 10px;
+        }
+
+        /* Subtitle */
+        .subtitle {
+            font-size: 18px;
+            color: #444;
+            margin-bottom: 35px;
+            max-width: 600px;
+        }
+
+        /* Button container */
+        .nav-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* Navigation buttons */
+        .nav-btn {
+            padding: 18px 30px;
+            font-size: 18px;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            min-width: 260px;
+            color: white;
+            transition: 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .scheme-btn {
+            background: #005eff;
+        }
+        .scheme-btn:hover {
+            background: #0046c9;
+        }
+
+        .skill-btn {
+            background: #dd2d2d;
+        }
+        .skill-btn:hover {
+            background: #008d58;
+        }
+
+        .chat-btn {
+            background: #ff9800;
+        }
+        .chat-btn:hover {
+            background: #e68800;
+        }
+
+        /* Footer */
+        .footer {
+            position: absolute;
+            bottom: 15px;
+            width: 100%;
+            text-align: center;
+            font-size: 14px;
+            color: #777;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- Center Section -->
+<div class="center-box">
+
+    <img src="/static/logo.png" class="logo">
+
+    <div class="title">Welcome to Bharat Assist</div>
+
+    <div class="subtitle">
+        Your AI-powered Government Assistant for Schemes, Skill Development & Digital Support.
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="nav-buttons">
+        <button class="nav-btn scheme-btn" onclick="window.location.href='/scheme_finder'">
+            🏛️ Scheme Eligibility Checker
+        </button>
+
+        <button class="nav-btn skill-btn" onclick="window.location.href='/skill_matcher'">
+            🎯 Skill & Training Matcher
+        </button>
+
+        <button class="nav-btn chat-btn" onclick="window.location.href='/chatbot'">
+            🤖 AI Chatbot Assistant
+        </button>
+    </div>
+
+</div>
+
+<!-- Footer -->
+<div class="footer">
+    © 2026 Bharat Assist — Built for Bharat 🇮🇳
+</div>
+
+</body>
+</html>

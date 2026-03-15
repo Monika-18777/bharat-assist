@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Advanced Skill & Training Matcher</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/script.js" defer></script>
+</head>
+
+<body onload="loadUserDetails();">
+
+<!-- Background -->
+<div class="bg-overlay"></div>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="nav-left">
+        <img src="/static/logo.png" class="nav-logo">
+        <span class="nav-title">Bharat Assist</span>
+    </div>
+
+    <div class="nav-right">
+        <!-- Voice Button -->
+        <button class="mic-btn-large" onclick="startVoiceForSkillMatcher()">
+            🎤 Tap to Speak
+        </button>
+
+        <!-- Language Switch -->
+        <select id="languageSwitcher" onchange="switchLanguage()" class="lang-select">
+            <option value="en">EN</option>
+            <option value="ta">தமிழ்</option>
+            <option value="hi">हिन्दी</option>
+        </select>
+
+        <!-- Dark Mode -->
+        <div class="darkmode-wrap">
+            <label class="dark-label">Dark</label>
+            <label class="switch">
+                <input type="checkbox" id="darkModeToggle" onclick="toggleDarkMode()">
+                <span class="slider"></span>
+            </label>
+        </div>
+    </div>
+</nav>
+
+<!-- Main Container -->
+<div class="container">
+
+    <h2 class="page-title">
+        Skill & Training Program Matcher
+    </h2>
+
+    <p class="page-sub">
+        Tell us about your skills, goals and preferences. We’ll suggest the best government training programs for you.
+    </p>
+
+    <!-- ADVANCED FORM -->
+    <form action="/skill_match" method="POST" class="form-box" onsubmit="saveUserDetails()">
+
+        <!-- Skills -->
+        <div class="input-group">
+            <label>Your Skills (comma-separated)</label>
+            <input
+                type="text"
+                name="skills"
+                placeholder="Example: typing, computer, driving, tailoring, python, excel"
+                required>
+        </div>
+
+        <!-- Desired Career / Job Role -->
+        <div class="input-group">
+            <label>Desired Career / Job Role</label>
+            <input
+                type="text"
+                name="desired_role"
+                placeholder="Example: Data Analyst, Web Developer, Designer, Driver, Farmer Entrepreneur">
+        </div>
+
+        <!-- Preferred Industry -->
+        <div class="input-group">
+            <label>Preferred Industry</label>
+            <select name="industry">
+                <option value="">Select Industry (optional)</option>
+                <option>Information Technology</option>
+                <option>Government / Public Sector</option>
+                <option>Agriculture & Farming</option>
+                <option>Manufacturing & Mechanical</option>
+                <option>Design & Creative</option>
+                <option>Healthcare</option>
+                <option>Education & Training</option>
+                <option>Business / Startup</option>
+                <option>Logistics & Driving</option>
+            </select>
+        </div>
+
+        <!-- Education -->
+        <div class="input-group">
+            <label>Education Level</label>
+            <select name="education" required>
+                <option>10th</option>
+                <option>12th</option>
+                <option>Diploma</option>
+                <option>Graduate</option>
+                <option>Post Graduate</option>
+            </select>
+        </div>
+
+        <!-- Interests / Goals -->
+        <div class="input-group">
+            <label>Your Interests / Career Goals</label>
+            <input
+                type="text"
+                name="interests"
+                placeholder="Example: government job, office work, coding, farming, business, design">
+        </div>
+
+        <!-- Preferred Mode -->
+        <div class="input-group">
+            <label>Preferred Mode of Training</label>
+            <select name="mode">
+                <option value="">No Preference</option>
+                <option>Online Only</option>
+                <option>Offline / Classroom</option>
+                <option>Hybrid (Online + Offline)</option>
+            </select>
+        </div>
+
+        <!-- Course Duration Preference -->
+        <div class="input-group">
+            <label>Preferred Course Duration</label>
+            <select name="duration">
+                <option value="">Any</option>
+                <option>Less than 1 month</option>
+                <option>1 – 3 months</option>
+                <option>3 – 6 months</option>
+                <option>More than 6 months</option>
+            </select>
+        </div>
+
+        <!-- Income -->
+        <div class="input-group">
+            <label>Annual Family Income</label>
+            <input
+                type="number"
+                name="income"
+                placeholder="Example: 150000"
+                required>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn-primary">
+            Find My Training Programs
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

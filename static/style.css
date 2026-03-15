@@ -1,0 +1,598 @@
+/* -----------------------------------------
+   GLOBAL + BACKGROUND
+----------------------------------------- */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+    color: #000;
+    overflow-x: hidden;
+}
+
+.bg-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: url("/static/bg.png") center/cover no-repeat;
+    z-index: -3;
+    filter: brightness(0.65);
+}
+
+/* Glass container */
+.container, .container-home {
+    width: 90%;
+    max-width: 900px;
+    margin: 120px auto 60px;
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(12px);
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to   {opacity: 1; transform: translateY(0);}
+}
+
+/* -----------------------------------------
+   NAVBAR
+----------------------------------------- */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 15px 25px;
+    background: rgba(0, 0, 20, 0.55);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 99;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+}
+
+.nav-logo {
+    height: 45px;
+    margin-right: 10px;
+}
+
+.nav-title {
+    font-size: 26px;
+    font-weight: bold;
+    color: white;
+}
+
+.nav-right select {
+    padding: 6px 8px;
+    font-size: 14px;
+    border-radius: 8px;
+}
+
+/* -----------------------------------------
+   DARK MODE
+----------------------------------------- */
+.dark-mode body,
+.dark-mode .container,
+.dark-mode .container-home {
+    background: rgba(20,20,20,0.7);
+    color: #fff;
+}
+
+.dark-mode input,
+.dark-mode select {
+    background: rgba(255,255,255,0.15);
+    color: white;
+}
+
+/* Dark mode toggle */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+    margin-left: 15px;
+}
+
+.switch input {display: none;}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background: #ccc;
+    border-radius: 24px;
+    transition: 0.3s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px; width: 18px;
+    left: 3px; bottom: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+input:checked + .slider {
+    background: #0078ff;
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+/* -----------------------------------------
+   HOME CARDS
+----------------------------------------- */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    padding: 25px 0;
+}
+
+.home-card {
+    background: rgba(255,255,255,0.35);
+    backdrop-filter: blur(10px);
+    padding: 25px;
+    border-radius: 18px;
+    text-align: center;
+    text-decoration: none;
+    color: #000;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.2);
+    transition: 0.25s;
+}
+
+.home-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 25px rgba(0,0,0,0.29);
+}
+
+.card-icon {
+    width: 70px;
+    margin-bottom: 12px;
+}
+
+/* -----------------------------------------
+   INPUT STYLING
+----------------------------------------- */
+.input-group {
+    margin-bottom: 20px;
+}
+
+label {
+    font-weight: bold;
+    margin-bottom: 8px;
+    display: block;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    font-size: 16px;
+    background: rgba(255,255,255,0.8);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15) inset;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    background: linear-gradient(135deg, #0078ff, #0057d8);
+    color: white;
+    cursor: pointer;
+    transition: 0.25s;
+    margin-top: 10px;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #0057d8, #003ea8);
+    transform: scale(1.03);
+}
+
+.btn-link {
+    background: #ff7700;
+    padding: 12px 18px;
+    border: none;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.btn-secondary {
+    background: #444;
+    color: white;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+/* -----------------------------------------
+   RESULT CARDS
+----------------------------------------- */
+.result-card {
+    background: rgba(255,255,255,0.45);
+    backdrop-filter: blur(10px);
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 15px;
+    border-left: 6px solid #0078ff;
+}
+
+.scheme-name {
+    font-size: 22px;
+    font-weight: bold;
+    color: #0057d8;
+}
+
+/* Priority Score */
+.priority-score {
+    background: #0057d8;
+    color: white;
+    padding: 10px 14px;
+    border-radius: 10px;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+/* -----------------------------------------
+   FLOWCHART
+----------------------------------------- */
+.flowchart {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.step {
+    background: rgba(255,255,255,0.8);
+    padding: 10px;
+    width: 70%;
+    margin: 8px auto;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.arrow {
+    font-size: 24px;
+    font-weight: bold;
+    color: #0057d8;
+    animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(6px); }
+}
+
+/* -----------------------------------------
+   COMPARE TABLE
+----------------------------------------- */
+.compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.compare-table th {
+    background: #0057d8;
+    color: white;
+    padding: 12px;
+}
+
+.compare-table td {
+    background: rgba(255,255,255,0.7);
+    padding: 12px;
+    border-bottom: 2px solid #ddd;
+}
+
+/* -----------------------------------------
+   MICROPHONE BUTTON
+----------------------------------------- */
+.mic-btn {
+    background: #ff5500;
+    border: none;
+    color: white;
+    padding: 8px 14px;
+    font-size: 18px;
+    border-radius: 50%;
+    cursor: pointer;
+    margin-right: 12px;
+}
+
+/* -----------------------------------------
+   LOADER
+----------------------------------------- */
+#loader {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: #0057d8;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    z-index: 9999;
+}
+
+.loader-circle {
+    width: 70px;
+    height: 70px;
+    border: 6px solid white;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 15px;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+/* -----------------------------------------
+   CHATBOT
+----------------------------------------- */
+.chat-container {
+    width: 90%;
+    max-width: 700px;
+    margin: 120px auto;
+    padding: 25px;
+    background: rgba(255,255,255,0.35);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.chat-box {
+    height: 350px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+    padding-right: 10px;
+}
+
+.chat-msg {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.chat-msg.bot p {
+    background: #0057d8;
+    color: white;
+}
+
+.chat-msg.user p {
+    background: #fff;
+    color: #000;
+}
+
+.chat-msg p {
+    padding: 12px 18px;
+    border-radius: 14px;
+    max-width: 70%;
+}
+
+.chat-icon {
+    width: 40px;
+    margin-right: 10px;
+}
+
+.chat-input-box {
+    display: flex;
+    justify-content: space-between;
+}
+
+.chat-input {
+    width: 80%;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    background: white;
+    font-size: 16px;
+}
+
+.chat-send-btn {
+    width: 18%;
+    background: #0078ff;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+/* Floating Chat Icon */
+.floating-chat {
+    position: fixed;
+    bottom: 30px;
+    right: 25px;
+    width: 65px;
+    cursor: pointer;
+    z-index: 50;
+    animation: float 3s infinite ease-in-out;
+}
+/* CLEAN THIN NAVBAR */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 60px;
+    background: rgba(0,0,0,0.28);
+    backdrop-filter: blur(6px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 25px;
+    z-index: 100;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+}
+
+.nav-logo {
+    height: 36px;
+    margin-right: 10px;
+}
+
+.nav-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: white;
+}
+
+/* NAV RIGHT */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.lang-select {
+    padding: 6px 12px;
+    border-radius: 8px;
+}
+
+.dark-label {
+    color: white;
+    font-size: 12px;
+    margin-right: 4px;
+}
+
+/* TAP TO SPEAK BUTTON */
+.mic-btn-large {
+    background: #ff5a00;
+    border: none;
+    padding: 8px 18px;
+    color: white;
+    font-size: 15px;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.mic-btn-large:hover {
+    transform: scale(1.07);
+}
+
+/* HERO SECTION FIX */
+.home-hero {
+    text-align: center;
+    margin-top: 150px;   /* FIX OVERLAP */
+    color: white;
+}
+
+.hero-main {
+    font-size: 40px;
+    font-weight: 700;
+    text-shadow: 0 3px 10px rgba(0,0,0,0.5);
+}
+
+.hero-sub {
+    font-size: 18px;
+    margin-bottom: 35px;
+    opacity: 0.9;
+}
+
+/* BIG BUTTONS */
+.big-btn {
+    display: inline-block;
+    padding: 15px 28px;
+    margin: 12px;
+    font-size: 18px;
+    font-weight: 600;
+    text-decoration: none;
+    color: white;
+    background: rgba(255,255,255,0.25);
+    border-radius: 30px;
+    backdrop-filter: blur(12px);
+    transition: 0.25s;
+}
+
+.big-btn:hover {
+    background: rgba(255,255,255,0.45);
+    color: black;
+    transform: translateY(-3px);
+}
+/* CENTRAL OPTION BOX */
+.option-box {
+    width: 90%;
+    max-width: 600px;
+    margin: 0 auto;
+    margin-top: 40px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(12px);
+    padding: 30px 20px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+}
+
+/* BUTTONS INSIDE BOX */
+.box-btn {
+    background: rgba(255,255,255,0.35);
+    backdrop-filter: blur(10px);
+    color: white;
+    padding: 15px;
+    font-size: 20px;
+    font-weight: 600;
+    border-radius: 25px;
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.box-btn:hover {
+    background: rgba(255,255,255,0.6);
+    color: #000;
+    transform: translateY(-4px);
+}
+.career-box {
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.career-box h3 {
+    margin-bottom: 10px;
+    font-size: 22px;
+    color: #fff;
+}
+
+.missing-box {
+    background: rgba(255, 50, 50, 0.2);
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 15px;
+    backdrop-filter: blur(10px);
+}
+
+.missing-box h4 {
+    margin: 5px 0;
+    color: #ffdddd;
+}
+
+
+@keyframes float {
+    50% { transform: translateY(-10px); }
+}

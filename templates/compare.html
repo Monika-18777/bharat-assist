@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Compare Schemes – Bharat Assist</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/script.js" defer></script>
+</head>
+
+<body>
+
+<!-- Background -->
+<div class="bg-overlay"></div>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="nav-left">
+        <img src="/static/logo.png" class="nav-logo">
+        <span class="nav-title">Bharat Assist</span>
+    </div>
+
+    <div class="nav-right">
+        <select id="languageSwitcher" onchange="switchLanguage()">
+            <option value="en">EN</option>
+            <option value="ta">தமிழ்</option>
+            <option value="hi">हिन्दी</option>
+        </select>
+
+        <label class="switch">
+            <input type="checkbox" id="darkModeToggle" onclick="toggleDarkMode()">
+            <span class="slider"></span>
+        </label>
+    </div>
+</nav>
+
+<!-- Compare Container -->
+<div class="container">
+
+    <h2 class="page-title">Scheme Comparison</h2>
+    <p class="page-sub">Compare the two selected schemes side-by-side.</p>
+
+    <!-- SCHEME COMPARISON TABLE -->
+    <table class="compare-table">
+
+        <tr>
+            <th>Feature</th>
+            <th>{{ selected[0].name }}</th>
+            <th>{{ selected[1].name }}</th>
+        </tr>
+
+        <tr>
+            <td><b>Eligibility</b></td>
+            <td>{{ selected[0].criteria }}</td>
+            <td>{{ selected[1].criteria }}</td>
+        </tr>
+
+        <tr>
+            <td><b>Required Documents</b></td>
+            <td>
+                {% for d in selected[0].documents %}
+                • {{ d }} <br>
+                {% endfor %}
+            </td>
+            <td>
+                {% for d in selected[1].documents %}
+                • {{ d }} <br>
+                {% endfor %}
+            </td>
+        </tr>
+
+        <tr>
+            <td><b>How to Apply</b></td>
+            <td>{{ selected[0].apply }}</td>
+            <td>{{ selected[1].apply }}</td>
+        </tr>
+
+        <tr>
+            <td><b>Priority Score</b></td>
+            <td>{{ selected[0].score }}%</td>
+            <td>{{ selected[1].score }}%</td>
+        </tr>
+
+        <tr>
+            <td><b>Official Website</b></td>
+            <td>
+                <a href="{{ selected[0].website }}" target="_blank">
+                    <button class="btn-link">Visit</button>
+                </a>
+            </td>
+            <td>
+                <a href="{{ selected[1].website }}" target="_blank">
+                    <button class="btn-link">Visit</button>
+                </a>
+            </td>
+        </tr>
+
+        <tr>
+            <td><b>Apply</b></td>
+            <td>
+                <a href="{{ selected[0].apply }}" target="_blank">
+                    <button class="btn-primary">Apply Now</button>
+                </a>
+            </td>
+            <td>
+                <a href="{{ selected[1].apply }}" target="_blank">
+                    <button class="btn-primary">Apply Now</button>
+                </a>
+            </td>
+        </tr>
+
+    </table>
+
+</div>
+
+</body>
+</html>

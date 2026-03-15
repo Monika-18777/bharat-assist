@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Results – Bharat Assist</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/script.js" defer></script>
+
+    <style>
+        .btn-box { margin-top: 10px; display: flex; gap: 10px; }
+        .result-card { margin-bottom: 40px; }
+        .flowchart { text-align: center; margin-top: 20px; }
+        .flowchart .step {
+            padding: 8px 15px;
+            background: #fff;
+            border-radius: 10px;
+            display: inline-block;
+            margin: 5px 0;
+            font-weight: bold;
+        }
+        .arrow { font-size: 22px; margin: 5px 0; }
+    </style>
+</head>
+
+<body>
+
+<div class="bg-overlay"></div>
+
+<nav class="navbar">
+    <div class="nav-left">
+        <img src="/static/logo.png" class="nav-logo">
+        <span class="nav-title">Bharat Assist</span>
+    </div>
+
+    <div class="nav-right">
+        <select id="languageSwitcher" onchange="switchLanguage()">
+            <option value="en">EN</option>
+            <option value="ta">தமிழ்</option>
+            <option value="hi">हिन्दी</option>
+        </select>
+
+        <label class="switch">
+            <input type="checkbox" id="darkModeToggle" onclick="toggleDarkMode()">
+            <span class="slider"></span>
+        </label>
+    </div>
+</nav>
+
+<div class="container">
+
+    <h2 class="page-title">Your Matching Results 🎉</h2>
+    <p class="page-sub">Based on your inputs, here are the recommended schemes:</p>
+
+    {% for s in results %}
+    <div class="result-card">
+
+        <h3 class="scheme-name">{{ s.name }}</h3>
+
+        {% if s.score %}
+            <p class="priority-score">⭐ Priority Score: <b>{{ s.score }}%</b></p>
+        {% endif %}
+
+        <p><b>Eligibility:</b> {{ s.criteria }}</p>
+
+        <p><b>Required Documents:</b><br>
+            {% for d in s.documents %}
+                • {{ d }}<br>
+            {% endfor %}
+        </p>
+
+        <!-- MISSING DOCUMENTS SECTION -->
+        {% if missing_docs and missing_docs.get(s.name) %}
+        <div class="missing-box">
+            <h4>❗ Missing Documents</h4>
+            <ul>
+                {% for md in missing_docs[s.name] %}
+                <li>{{ md }}</li>
+                {% endfor %}
+            </ul>
+
+            <h4>📌 How to Get Them</h4>
+            <ul>
+                {% for sug in suggestions[s.name] %}
+                <li>{{ sug }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <p><b>How to Apply:</b> {{ s.apply }}</p>
+
+        <div class="btn-box">
+            {% if s.website %}
+            <a href="{{ s.website }}" target="_blank">
+                <button class="btn-link">Official Website</button>
+            </a>
+            {% endif %}
+
+            <a href="{{ s.apply }}" target="_blank">
+                <button class="btn-primary">Apply Now</button>
+            </a>
+
+            <button class="btn-secondary" onclick="addToCompare('{{ s.name }}')">Compare</button>
+        </div>
+
+        <div class="flowchart">
+            <div class="step">Check Eligibility</div>
+            <div class="arrow">↓</div>
+            <div class="step">Collect Documents</div>
+            <div class="arrow">↓</div>
+            <div class="step">Fill Application</div>
+            <div class="arrow">↓</div>
+            <div class="step">Submit & Verification</div>
+            <div class="arrow">↓</div>
+            <div class="step">Approval</div>
+        </div>
+
+    </div>
+    {% endfor %}
+
+    {% if career %}
+    <div class="career-box">
+        <h3>🎯 AI Career Recommendation</h3>
+        <p><b>Career Path:</b> {{ career.path }}</p>
+        <p><b>Recommended Programs:</b> {{ career.programs|join(", ") }}</p>
+        <p><b>Next Skills:</b> {{ career.next_skills|join(", ") }}</p>
+        <p><b>Possible Roles:</b> {{ career.jobs|join(", ") }}</p>
+    </div>
+    {% endif %}
+
+    {% if results|length == 0 %}
+    <h3 style="text-align:center; margin-top:40px;">
+        ❌ No matching schemes found. Try changing your inputs.
+    </h3>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

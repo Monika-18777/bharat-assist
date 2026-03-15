@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Scheme Eligibility Finder</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/script.js" defer></script>
+</head>
+
+<body onload="loadUserDetails();">
+
+<!-- Background -->
+<div class="bg-overlay"></div>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="nav-left">
+        <img src="/static/logo.png" class="nav-logo">
+        <span class="nav-title">Bharat Assist</span>
+    </div>
+
+    <div class="nav-right">
+
+        <!-- Language Switch -->
+        <select id="languageSwitcher" onchange="switchLanguage()">
+            <option value="en">EN</option>
+            <option value="ta">தமிழ்</option>
+            <option value="hi">हिन्दी</option>
+        </select>
+
+        <!-- Voice Button -->
+        <button class="mic-btn" onclick="startVoiceForSchemeFinder()">🎤</button>
+
+        <!-- Dark Mode -->
+        <label class="switch">
+            <input type="checkbox" id="darkModeToggle" onclick="toggleDarkMode()">
+            <span class="slider"></span>
+        </label>
+    </div>
+</nav>
+
+<!-- Main Container -->
+<div class="container">
+
+    <h2 class="page-title" data-key="scheme_title">
+        Scheme Eligibility Finder
+    </h2>
+
+    <p class="page-sub" data-key="scheme_sub">
+        Enter your information to find matching government schemes.
+    </p>
+
+    <!-- FORM -->
+    <form action="/scheme_predict" method="POST" class="form-box" onsubmit="saveUserDetails()">
+
+        <!-- Age -->
+        <div class="input-group">
+            <label data-key="age">Age</label>
+            <input type="number" name="age" required>
+        </div>
+
+        <!-- Gender -->
+        <div class="input-group">
+            <label data-key="gender">Gender</label>
+            <select name="gender" required>
+                <option data-key="male">Male</option>
+                <option data-key="female">Female</option>
+            </select>
+        </div>
+
+        <!-- Income -->
+        <div class="input-group">
+            <label data-key="income">Annual Income</label>
+            <input type="number" name="income" required>
+        </div>
+
+        <!-- Caste -->
+        <div class="input-group">
+            <label data-key="caste">Caste Category</label>
+            <select name="category" required>
+                <option>SC</option>
+                <option>ST</option>
+                <option>OBC</option>
+                <option>General</option>
+            </select>
+        </div>
+
+        <!-- State -->
+        <div class="input-group">
+            <label data-key="state">State</label>
+            <select name="state" required>
+                <option>Tamil Nadu</option>
+                <option>Kerala</option>
+                <option>Delhi</option>
+                <option>Bihar</option>
+            </select>
+        </div>
+
+        <!-- Occupation -->
+        <div class="input-group">
+            <label data-key="occupation">Occupation</label>
+            <select name="occupation" required>
+                <option>Student</option>
+                <option>Farmer</option>
+                <option>Job Seeker</option>
+                <option>Worker</option>
+                <option>Self Employed</option>
+            </select>
+        </div>
+
+        <!-- Disability -->
+        <div class="input-group">
+            <label data-key="disability">Disability % (if any)</label>
+            <input type="number" name="disability" placeholder="0 - 100">
+        </div>
+
+        <!-- 🔥 New Feature: Document Input -->
+        <div class="input-group">
+            <label data-key="documents_have">
+                Documents You Already Have (comma separated)
+            </label>
+            <input 
+                type="text"
+                name="user_docs"
+                placeholder="Aadhaar, Income Certificate, Ration Card, Photo..."
+            >
+            <small style="opacity:0.8; font-size:12px;">
+                This helps AI detect missing documents for each scheme.
+            </small>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn-primary" data-key="find_scheme">
+            Find My Schemes
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

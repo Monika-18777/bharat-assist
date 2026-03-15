@@ -1,0 +1,229 @@
+{
+  "central": [
+    {
+      "name": "PM-KISAN (Farmer Income Support)",
+      "criteria": {
+        "occupation": "Farmer",
+        "max_income": 250000
+      },
+      "documents": [
+        "Aadhaar Card",
+        "Bank Passbook",
+        "Land Ownership Document"
+      ],
+      "apply": "https://pmkisan.gov.in/",
+      "website": "https://pmkisan.gov.in/"
+    },
+    {
+      "name": "PM Scholarship Scheme",
+      "criteria": {
+        "occupation": "Student",
+        "min_age": 17,
+        "max_age": 25,
+        "max_income": 800000
+      },
+      "documents": [
+        "12th Marksheet",
+        "Aadhaar",
+        "Bank Passbook",
+        "Photo"
+      ],
+      "apply": "https://scholarships.gov.in/",
+      "website": "https://scholarships.gov.in/"
+    },
+    {
+      "name": "PM Ujjwala Yojana (Free LPG Connection)",
+      "criteria": {
+        "gender": "Female",
+        "max_income": 200000
+      },
+      "documents": [
+        "Aadhaar Card",
+        "Ration Card",
+        "Address Proof"
+      ],
+      "apply": "https://pmuy.gov.in/",
+      "website": "https://pmuy.gov.in/"
+    },
+    {
+      "name": "PM Jan Arogya Yojana (Health Insurance)",
+      "criteria": {
+        "max_income": 300000
+      },
+      "documents": [
+        "Aadhaar Card",
+        "Ration Card",
+        "Income Certificate"
+      ],
+      "apply": "https://pmjay.gov.in/",
+      "website": "https://pmjay.gov.in/"
+    },
+    {
+      "name": "PM Mudra Loan",
+      "criteria": {
+        "occupation": "Self Employed"
+      },
+      "documents": [
+        "Aadhaar",
+        "PAN",
+        "Business Proof"
+      ],
+      "apply": "https://www.mudra.org.in/",
+      "website": "https://www.mudra.org.in/"
+    }
+  ],
+
+  "tamil_nadu": [
+    {
+      "name": "TN Farmer Loan Waiver Scheme",
+      "criteria": {
+        "occupation": "Farmer"
+      },
+      "documents": [
+        "Aadhaar",
+        "Land Document",
+        "Bank Loan Document"
+      ],
+      "apply": "https://www.tn.gov.in/",
+      "website": "https://www.tn.gov.in/"
+    },
+    {
+      "name": "Tamil Nadu Free Laptop Scheme",
+      "criteria": {
+        "occupation": "Student"
+      },
+      "documents": [
+        "12th Marksheet",
+        "Aadhaar"
+      ],
+      "apply": "https://tndge.org/",
+      "website": "https://tndge.org/"
+    }
+  ],
+
+  "kerala": [
+    {
+      "name": "Kerala Seed Capital Assistance",
+      "criteria": {
+        "occupation": "Self Employed"
+      },
+      "documents": [
+        "Aadhaar",
+        "Business Proof",
+        "Bank Statement"
+      ],
+      "apply": "https://kerala.gov.in/",
+      "website": "https://kerala.gov.in/"
+    },
+    {
+      "name": "Kerala Student Financial Aid",
+      "criteria": {
+        "occupation": "Student",
+        "max_income": 400000
+      },
+      "documents": [
+        "Income Certificate",
+        "Aadhaar",
+        "Marksheet"
+      ],
+      "apply": "https://edistrict.kerala.gov.in/",
+      "website": "https://edistrict.kerala.gov.in/"
+    }
+  ],
+
+  "delhi": [
+    {
+      "name": "Delhi Widow Pension Scheme",
+      "criteria": {
+        "gender": "Female",
+        "min_age": 18,
+        "max_income": 200000
+      },
+      "documents": [
+        "Aadhaar",
+        "Bank Passbook",
+        "Marriage Certificate"
+      ],
+      "apply": "https://edistrict.delhi.gov.in/",
+      "website": "https://edistrict.delhi.gov.in/"
+    },
+    {
+      "name": "Delhi Skill Development Program",
+      "criteria": {
+        "occupation": "Job Seeker"
+      },
+      "documents": [
+        "Aadhaar",
+        "Photo"
+      ],
+      "apply": "https://delhi.gov.in/",
+      "website": "https://delhi.gov.in/"
+    }
+  ],
+
+  "bihar": [
+    {
+      "name": "Bihar Student Credit Card Scheme",
+      "criteria": {
+        "occupation": "Student",
+        "max_income": 400000
+      },
+      "documents": [
+        "Aadhaar",
+        "Admission Letter",
+        "Income Certificate"
+      ],
+      "apply": "https://www.7nishchay-yuvaupmission.bihar.gov.in/",
+      "website": "https://www.7nishchay-yuvaupmission.bihar.gov.in/"
+    },
+    {
+      "name": "Bihar Kisan Yojana",
+      "criteria": {
+        "occupation": "Farmer"
+      },
+      "documents": [
+        "Aadhaar",
+        "Land Record",
+        "Bank Passbook"
+      ],
+      "apply": "https://state.bihar.gov.in/",
+      "website": "https://state.bihar.gov.in/"
+    }
+  ],
+
+  "skills": [
+    {
+      "name": "PMKVY – Skill Development",
+      "skills": ["typing", "computer", "design", "coding"],
+      "education": ["10th", "12th", "Diploma", "Graduate"],
+      "max_income": 500000,
+      "documents": ["Aadhaar", "Photo"],
+      "apply": "https://pmkvyofficial.org/",
+      "website": "https://pmkvyofficial.org/"
+    },
+    {
+      "name": "NIELIT Computer Training",
+      "skills": ["coding", "computer", "software"],
+      "education": ["12th", "Diploma", "Graduate"],
+      "documents": ["Aadhaar", "ID Card"],
+      "apply": "https://nielit.gov.in/",
+      "website": "https://nielit.gov.in/"
+    },
+    {
+      "name": "Startup India Learning Program",
+      "skills": ["business", "startup", "marketing"],
+      "education": ["Graduate"],
+      "documents": ["Photo", "Aadhaar"],
+      "apply": "https://startupindia.gov.in/",
+      "website": "https://startupindia.gov.in/"
+    },
+    {
+      "name": "Agriculture Training - Krishi Vigyan Kendra",
+      "skills": ["farming", "organic", "tractor"],
+      "education": ["10th", "12th"],
+      "documents": ["Aadhaar"],
+      "apply": "https://icar.gov.in/",
+      "website": "https://icar.gov.in/"
+    }
+  ]
+}
